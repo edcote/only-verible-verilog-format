@@ -1,0 +1,65 @@
+{
+  "name": "only-verible-verilog-format",
+  "publisher": "edmond-cote",
+  "displayName": "Only Verible Verilog Format",
+  "description": "Formats .v, .sv, .vh, and .svh files using an verible-verilog-format",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Formatters"
+  ],
+  "activationEvents": [
+    "onLanguage:verilog",
+    "onLanguage:systemverilog"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "languages": [
+      {
+        "id": "verilog",
+        "aliases": [
+          "Verilog"
+        ],
+        "extensions": [
+          ".v",
+          ".vh"
+        ]
+      },
+      {
+        "id": "systemverilog",
+        "aliases": [
+          "SystemVerilog"
+        ],
+        "extensions": [
+          ".sv",
+          ".svh"
+        ]
+      }
+    ],
+    "configuration": {
+      "title": "Only Verible Verilog Format",
+      "properties": {
+        "only-verible-verilog-format.executablePath": {
+          "type": "string",
+          "default": "verible-verilog-format",
+          "description": "Path to the verible-verilog-format executable. Supports ${workspaceFolder} or ${workspaceRoot}.",
+          "scope": "resource"
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src --ext ts"
+  },
+  "devDependencies": {
+    "@types/node": "18.x",
+    "@types/vscode": "^1.109.0",
+    "typescript": "^5.1.3"
+  }
+}
